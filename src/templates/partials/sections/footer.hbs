@@ -1,0 +1,42 @@
+<footer class="footer" id="footer">
+  <div class="footer__inner">
+    <div class="footer__grid">
+      <div class="footer__block">
+        <nav aria-label="Navegación de secciones">
+          <ul class="footer__links">
+            {{#each footer.navigation.links}}
+              <li>
+                <a class="footer__link" href="{{href}}">{{label}}</a>
+              </li>
+            {{/each}}
+          </ul>
+        </nav>
+      </div>
+
+      <div class="footer__block">
+        <ul class="footer__social-list">
+          {{#each footer.social.links}}
+            <li>
+              <a
+                class="footer__social-link"
+                href="{{href}}"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="{{label}}"
+              >
+                {{#if iconId}}
+                  <svg class="footer__social-icon" aria-hidden="true">
+                    <use href="/stack-icons.svg?v=8#{{iconId}}"></use>
+                  </svg>
+                {{/if}}
+                <span>{{label}}</span>
+              </a>
+            </li>
+          {{/each}}
+        </ul>
+      </div>
+    </div>
+
+    <p class="footer__copy">{{footer.copy}}</p>
+  </div>
+</footer>

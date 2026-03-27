@@ -1,0 +1,79 @@
+<form
+  class="contact-form rounded-2xl border border-zinc-800/80 bg-zinc-950/65 p-5 shadow-sm backdrop-blur-sm md:p-6"
+  id="contact-form"
+  novalidate
+>
+  <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+    <label class="grid gap-2">
+      <span class="text-sm font-medium text-zinc-300">{{form.nameLabel}}</span>
+      <input
+        class="flex h-11 w-full rounded-md border border-zinc-800 bg-zinc-950/75 px-3 py-2 text-sm text-zinc-100 shadow-sm outline-none transition-colors placeholder:text-zinc-500 focus-visible:border-zinc-500 focus-visible:ring-2 focus-visible:ring-zinc-500/30 disabled:cursor-not-allowed disabled:opacity-50"
+        name="name"
+        type="text"
+        required
+        maxlength="120"
+        autocomplete="name"
+        placeholder="{{form.placeholders.name}}"
+      />
+    </label>
+
+    <label class="grid gap-2">
+      <span class="text-sm font-medium text-zinc-300">{{form.emailLabel}}</span>
+      <input
+        class="flex h-11 w-full rounded-md border border-zinc-800 bg-zinc-950/75 px-3 py-2 text-sm text-zinc-100 shadow-sm outline-none transition-colors placeholder:text-zinc-500 focus-visible:border-zinc-500 focus-visible:ring-2 focus-visible:ring-zinc-500/30 disabled:cursor-not-allowed disabled:opacity-50"
+        name="email"
+        type="email"
+        required
+        maxlength="160"
+        autocomplete="email"
+        placeholder="{{form.placeholders.email}}"
+      />
+    </label>
+  </div>
+
+  <label class="mt-4 grid gap-2">
+    <span class="text-sm font-medium text-zinc-300">{{form.subjectLabel}}</span>
+    <input
+      class="flex h-11 w-full rounded-md border border-zinc-800 bg-zinc-950/75 px-3 py-2 text-sm text-zinc-100 shadow-sm outline-none transition-colors placeholder:text-zinc-500 focus-visible:border-zinc-500 focus-visible:ring-2 focus-visible:ring-zinc-500/30 disabled:cursor-not-allowed disabled:opacity-50"
+      name="subject"
+      type="text"
+      required
+      maxlength="160"
+      autocomplete="off"
+      placeholder="{{form.placeholders.subject}}"
+    />
+  </label>
+
+  <label class="mt-4 grid gap-2">
+    <span class="text-sm font-medium text-zinc-300">{{form.messageLabel}}</span>
+    <textarea
+      class="flex min-h-[130px] w-full rounded-md border border-zinc-800 bg-zinc-950/75 px-3 py-2 text-sm text-zinc-100 shadow-sm outline-none transition-colors placeholder:text-zinc-500 focus-visible:border-zinc-500 focus-visible:ring-2 focus-visible:ring-zinc-500/30 disabled:cursor-not-allowed disabled:opacity-50"
+      name="message"
+      required
+      maxlength="4000"
+      rows="6"
+      placeholder="{{form.placeholders.message}}"
+    ></textarea>
+  </label>
+
+  <label class="contact-form__honeypot" aria-hidden="true">
+    <span>Website</span>
+    <input name="website" type="text" tabindex="-1" autocomplete="off" />
+  </label>
+
+  <div class="mt-5 flex flex-wrap items-center gap-3">
+    <button
+      class="contact-form__submit inline-flex h-11 items-center justify-center rounded-md bg-zinc-100 px-5 text-sm font-medium text-zinc-950 transition-colors hover:bg-zinc-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-400/70 disabled:pointer-events-none disabled:opacity-50"
+      type="submit"
+    >
+      {{form.submitLabel}}
+    </button>
+    <p class="contact-form__status" id="contact-form-status" role="status" aria-live="polite"></p>
+  </div>
+
+  <p class="contact-form__messages" hidden>
+    <span id="contact-success-text">{{form.successMessage}}</span>
+    <span id="contact-error-text">{{form.errorMessage}}</span>
+    <span id="contact-sending-text">{{form.sendingMessage}}</span>
+  </p>
+</form>

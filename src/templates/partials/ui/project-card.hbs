@@ -1,7 +1,15 @@
 <article
   class="projects-card rounded-2xl border border-zinc-800/80 bg-zinc-950/60 text-zinc-500 shadow-sm backdrop-blur-sm{{#if href}} projects-card--link{{/if}}"
-  {{#if href}}data-href="{{href}}" tabindex="0" role="link" aria-label="{{title}}"{{/if}}
 >
+  {{#if href}}
+  <a
+    class="projects-card__link"
+    href="{{href}}"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Ver proyecto: {{title}}"
+  ></a>
+  {{/if}}
   <div
     class="projects-card__media{{#if mediaImage}} projects-card__media--image{{/if}}"
     {{#if mediaImage}}style="--card-media-image: url({{mediaImage}});"{{/if}}
@@ -14,47 +22,14 @@
       </span>
     </div>
     <p class="projects-card__text text-[0.9rem] md:text-[1rem]">{{description}}</p>
+    {{#if icons}}
     <div class="projects-card__tech mt-3 flex items-center gap-2 text-[0.9rem] md:text-[1rem] text-zinc-500">
-      {{#if icon1}}
+      {{#each icons}}
       <svg class="projects-card__tech-icon" aria-hidden="true">
-        <use href="/stack-icons.svg?v=5#{{icon1}}"></use>
+        <use href="/stack-icons.svg?v=7#{{this}}"></use>
       </svg>
-      {{/if}}
-      {{#if icon2}}
-      <svg class="projects-card__tech-icon" aria-hidden="true">
-        <use href="/stack-icons.svg?v=5#{{icon2}}"></use>
-      </svg>
-      {{/if}}
-      {{#if icon3}}
-      <svg class="projects-card__tech-icon" aria-hidden="true">
-        <use href="/stack-icons.svg?v=5#{{icon3}}"></use>
-      </svg>
-      {{/if}}
-      {{#if icon4}}
-      <svg class="projects-card__tech-icon" aria-hidden="true">
-        <use href="/stack-icons.svg?v=5#{{icon4}}"></use>
-      </svg>
-      {{/if}}
-      {{#if icon5}}
-      <svg class="projects-card__tech-icon" aria-hidden="true">
-        <use href="/stack-icons.svg?v=5#{{icon5}}"></use>
-      </svg>
-      {{/if}}
-      {{#if icon6}}
-      <svg class="projects-card__tech-icon" aria-hidden="true">
-        <use href="/stack-icons.svg?v=5#{{icon6}}"></use>
-      </svg>
-      {{/if}}
-      {{#if icon7}}
-      <svg class="projects-card__tech-icon" aria-hidden="true">
-        <use href="/stack-icons.svg?v=5#{{icon7}}"></use>
-      </svg>
-      {{/if}}
-      {{#if icon8}}
-      <svg class="projects-card__tech-icon" aria-hidden="true">
-        <use href="/stack-icons.svg?v=5#{{icon8}}"></use>
-      </svg>
-      {{/if}}
+      {{/each}}
     </div>
+    {{/if}}
   </div>
 </article>

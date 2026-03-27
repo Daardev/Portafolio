@@ -1,25 +1,11 @@
-<section class="stack">
+<section class="stack" id="stack">
   <div class="stack__header">
-    <p class="hero__eyebrow">Stack</p>
-    <h2 class="stack__title">Tecnologías principales</h2>
+    <p class="hero__eyebrow">{{stack.eyebrow}}</p>
+    <h2 class="stack__title">{{stack.title}}</h2>
   </div>
   <div class="stack__grid">
-    {{> ui/stack-item name="Tailwind CSS" iconId="tailwind-icon" hoverColor="06B6D4"}}
-    {{> ui/stack-item name="Vite" iconId="vite-icon" hoverColor="9135FF"}}
-    {{> ui/stack-item name="Node.js" iconId="nodejs-icon" hoverColor="5FA04E"}}
-    {{> ui/stack-item name="Firebase" iconId="firebase-icon" hoverColor="FFCA28"}}
-    {{> ui/stack-item name="Supabase" iconId="supabase-icon" hoverColor="3ECF8E"}}
-    {{> ui/stack-item name="Mercado Pago" iconId="mercadopago-icon" hoverColor="00B1EA"}}
-    {{> ui/stack-item name="Transbank" iconId="transbank-icon" hoverColor="00AEEF"}}
-    {{> ui/stack-item name="JavaScript" iconId="javascript-icon" hoverColor="F7DF1E"}}
-    {{> ui/stack-item name="Astro" iconId="astro-icon" hoverColor="BC52EE"}}
-    {{> ui/stack-item name="Vercel" iconId="vercel-icon" hoverColor="93C5FD"}}
-    {{> ui/stack-item name="Cloudflare" iconId="cloudflare-icon" hoverColor="F38020"}}
-    {{> ui/stack-item name="WordPress" iconId="wordpress-icon" hoverColor="21759B"}}
-    {{> ui/stack-item name="Git" iconId="git-icon" hoverColor="F05032"}}
-    {{> ui/stack-item name="GitHub" iconId="github-icon" hoverColor="9CA3AF"}}
-    {{> ui/stack-item name="Cloudinary" iconId="cloudinary-icon" hoverColor="3448C5"}}
-    {{> ui/stack-item name="Figma" iconId="figma-icon" hoverColor="F24E1E"}}
-    {{> ui/stack-item name="Stitch" iconId="stitch-icon" hoverColor="F5A3D7"}}
+    {{#each stack.items}}
+      {{> ui/stack-item name=name iconId=iconId hoverColor=hoverColor}}
+    {{/each}}
   </div>
 </section>

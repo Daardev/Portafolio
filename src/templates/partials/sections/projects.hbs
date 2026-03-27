@@ -1,47 +1,20 @@
-<section class="projects">
+<section class="projects" id="proyectos">
   <div class="projects__header">
-    <p class="hero__eyebrow">Proyectos</p>
-    <h2 class="projects__title">Proyectos destacados</h2>
-    <p class="projects__description">Una muestra de trabajos recientes con foco en diseño, rendimiento e interacción.</p>
+    <p class="hero__eyebrow">{{projects.eyebrow}}</p>
+    <h2 class="projects__title">{{projects.title}}</h2>
+    <p class="projects__description">{{projects.description}}</p>
   </div>
 
   <div class="projects__grid">
-    {{> ui/project-card
-      title="Araucanía Propiedades"
-      tag="Destacado"
-      description="Araucanía Propiedades es una plataforma inmobiliaria desarrollada para centralizar la publicación, administración y visualización de propiedades. El proyecto incorpora gestión de usuarios, planes de suscripción y herramientas enfocadas en optimizar la operación comercial dentro del rubro inmobiliario."
-      href="https://araucaniapropiedades.cl"
-      mediaImage="/img/araucania-1200x630.jpg"
-      icon1="astro-icon"
-      icon2="nodejs-icon"
-      icon3="firebase-icon"
-      icon4="mercadopago-icon"
-      icon5="vercel-icon"
-      icon6="github-icon"
-      icon7="javascript-icon"
-      icon8="cloudinary-icon"
-    }}
-    {{> ui/project-card
-      title="Araukan"
-      tag="Destacado"
-      description="Araukan.cl es un ecommerce desarrollado en WordPress a partir de un diseño personalizado en Figma, orientado a la venta de equipamiento outdoor y carpas de techo. El proyecto integra Transbank y una estructura enfocada en usabilidad, identidad de marca y conversión comercial."
-      href="https://araukan.cl"
-      mediaImage="/img/araukan.webp"
-      icon1="wordpress-icon"
-      icon2="figma-icon"
-      icon3="transbank-icon"
-    }}
-    {{> ui/project-card
-      title="Inglés Canadiense"
-      tag="Destacado"
-      description="Inglés Canadiense es un sitio web corporativo desarrollado en WordPress a partir de un diseño personalizado en Figma, orientado a presentar servicios de formación con una estructura clara y profesional. El proyecto incorpora una experiencia multiidioma en inglés, español, alemán y francés, enfocada en accesibilidad, alcance internacional y usabilidad."
-      href="https://inglescanadiense.cl"
-      mediaImage="/img/ingles.png"
-      icon1="wordpress-icon"
-      icon2="tailwind-icon"
-      icon3="javascript-icon"
-      icon4="cloudflare-icon"
-      icon5="vercel-icon"
-    }}
+    {{#each projects.items}}
+      {{> ui/project-card
+        title=title
+        tag=tag
+        description=description
+        href=href
+        mediaImage=mediaImage
+        icons=icons
+      }}
+    {{/each}}
   </div>
 </section>
