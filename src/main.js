@@ -1,4 +1,8 @@
+import { inject } from '@vercel/analytics'
 import { initSwingingLamp } from './scenes/flashlightScene.js'
+
+// Initialize Vercel Web Analytics
+inject()
 
 function setStatus(statusElement, message, tone = 'neutral') {
   if (!statusElement) return
